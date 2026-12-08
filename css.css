@@ -1,0 +1,44 @@
+/* Базовые стили — для мобильных */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+/* Планшеты */
+@media (min-width: 600px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.nav {
+    display: flex;
+    flex-wrap: wrap;      /* перенос на новую строку, если не влезает */
+    gap: 12px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    /* колонки сами добавляются/убираются по ширине */
+}
+
+/* Десктоп */
+@media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+}
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(270deg, #667eea, #764ba2, #f093fb, #667eea);
+  background-size: 400% 400%;
+  animation: shift 12s ease infinite;
+}
+
+@keyframes shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
